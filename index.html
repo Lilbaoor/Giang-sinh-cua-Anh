@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giáng sinh vui nhennn :3</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #000000;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .tree-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: auto;
+            margin-bottom: 5rem;
+            transform: scale(1);
+            position: relative;
+            padding-top: 3rem;
+        }
+        .star {
+            color: gold;
+            font-size: 5rem;
+            margin-bottom: -3rem;
+            z-index: 1;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+            animation: twinkle 1s infinite alternate;
+        }
+        @keyframes twinkle {
+            from { opacity: 0.8; transform: scale(1); }
+            to { opacity: 1; transform: scale(1.1); }
+        }
+        .tree {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .row {
+            width: 0;
+            height: 0;
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            border-bottom: 120px solid #1a4d2e;
+            margin-bottom: -60px;
+            position: relative;
+            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.3));
+            overflow: visible;
+        }
+        .row:nth-child(1) {
+            border-left-width: 80px;
+            border-right-width: 80px;
+            border-bottom-width: 100px;
+            border-bottom-color: #1e5a37;
+            margin-bottom: -50px;
+        }
+        .row:nth-child(2) {
+            border-left-width: 120px;
+            border-right-width: 120px;
+            border-bottom-width: 140px;
+            border-bottom-color: #235f3a;
+            margin-bottom: -70px;
+        }
+        .row:nth-child(3) {
+            border-left-width: 160px;
+            border-right-width: 160px;
+            border-bottom-width: 160px;
+            border-bottom-color: #276b3f;
+            margin-bottom: -80px;
+        }
+        .row:nth-child(4) {
+            border-left-width: 200px;
+            border-right-width: 200px;
+            border-bottom-width: 180px;
+            border-bottom-color: #2a7244;
+            margin-bottom: -90px;
+        }
+        .row:nth-child(5) {
+            border-left-width: 240px;
+            border-right-width: 240px;
+            border-bottom-width: 200px;
+            border-bottom-color: #2e7a48;
+            margin-bottom: -100px;
+        }
+        .light {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.9); }
+        }
+        .light.red {
+            background: radial-gradient(circle at 30% 30%, #ff6b6b, #cc0000);
+            box-shadow: 0 0 15px #ff0000, 0 0 25px rgba(255, 0, 0, 0.5);
+            animation-delay: 0s;
+        }
+        .light.blue {
+            background: radial-gradient(circle at 30% 30%, #74c0fc, #0066cc);
+            box-shadow: 0 0 15px #0099ff, 0 0 25px rgba(0, 153, 255, 0.5);
+            animation-delay: 0.5s;
+        }
+        .light.yellow {
+            background: radial-gradient(circle at 30% 30%, #ffe066, #ffaa00);
+            box-shadow: 0 0 15px #ffcc00, 0 0 25px rgba(255, 204, 0, 0.5);
+            animation-delay: 1s;
+        }
+        .light.green {
+            background: radial-gradient(circle at 30% 30%, #51cf66, #00aa00);
+            box-shadow: 0 0 15px #00ff00, 0 0 25px rgba(0, 255, 0, 0.5);
+            animation-delay: 1.5s;
+        }
+        .light.purple {
+            background: radial-gradient(circle at 30% 30%, #da77f2, #9900cc);
+            box-shadow: 0 0 15px #cc00ff, 0 0 25px rgba(204, 0, 255, 0.5);
+            animation-delay: 0.75s;
+        }
+        .light.white {
+            background: radial-gradient(circle at 30% 30%, #ffffff, #cccccc);
+            box-shadow: 0 0 15px #ffffff, 0 0 25px rgba(255, 255, 255, 0.6);
+            animation-delay: 0.25s;
+        }
+        .trunk {
+            width: 60px;
+            height: 200px;
+            background: linear-gradient(to right, #8B4513, #A0522D, #8B4513);
+            margin-top: -50px;
+            box-shadow: 
+                inset 0 0 10px rgba(0,0,0,0.3),
+                0 0 10px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: -1;
+            border-radius: 0 0 5px 5px;
+        }
+        .snow {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 10;
+        }
+        .snowflake {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            filter: blur(1px);
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            to { transform: translateY(100vh); }
+        }
+        .ground {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to bottom, #f5f5f5, #e0e0e0);
+            z-index: 0;
+            box-shadow: 0 -5px 20px rgba(255,255,255,0.5);
+        }
+        .gift-box {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            margin-left: 350px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 5;
+            animation: giftFloat 3s ease-in-out infinite;
+        }
+        @keyframes giftFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .gift-box:hover {
+            transform: scale(1.15) translateY(-5px);
+            filter: brightness(1.2);
+        }
+        .click-hint {
+            position: absolute;
+            bottom: -45px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #ffd700;
+            font-size: 16px;
+            font-weight: 700;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 1), 0 3px 8px rgba(0,0,0,0.8);
+            animation: pulse 2s ease-in-out infinite;
+            pointer-events: none;
+            white-space: nowrap;
+            z-index: 10;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: translateX(-50%) scale(1); }
+            50% { opacity: 0.7; transform: translateX(-50%) scale(1.1); }
+        }
+        .pointer-arrow {
+            position: absolute;
+            top: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 50px;
+            color: #ffd700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 1), 0 3px 10px rgba(0,0,0,0.8);
+            animation: bounce 1.5s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 10;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0px); opacity: 1; }
+            50% { transform: translateX(-50%) translateY(-15px); opacity: 0.8; }
+        }
+        .gift-body {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #ff4757 0%, #e74c3c 50%, #c0392b 100%);
+            border-radius: 8px;
+            box-shadow: 
+                0 10px 30px rgba(231, 76, 60, 0.4),
+                0 5px 15px rgba(0,0,0,0.3),
+                inset 0 -3px 10px rgba(0,0,0,0.2),
+                inset 0 3px 10px rgba(255,255,255,0.2);
+            position: relative;
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+        .gift-ribbon-vertical {
+            position: absolute;
+            width: 20px;
+            height: 100%;
+            background: linear-gradient(to right, #ffd700, #f1c40f, #f39c12, #f1c40f, #ffd700);
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 
+                inset 0 0 10px rgba(0,0,0,0.3),
+                0 0 10px rgba(241, 196, 15, 0.5);
+            border-left: 1px solid rgba(255,255,255,0.3);
+            border-right: 1px solid rgba(0,0,0,0.2);
+        }
+        .gift-ribbon-horizontal {
+            position: absolute;
+            width: 100%;
+            height: 20px;
+            background: linear-gradient(to bottom, #ffd700, #f1c40f, #f39c12, #f1c40f, #ffd700);
+            top: 50%;
+            transform: translateY(-50%);
+            box-shadow: 
+                inset 0 0 10px rgba(0,0,0,0.3),
+                0 0 10px rgba(241, 196, 15, 0.5);
+            border-top: 1px solid rgba(255,255,255,0.3);
+            border-bottom: 1px solid rgba(0,0,0,0.2);
+        }
+        .gift-bow {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 35px;
+            filter: drop-shadow(0 3px 8px rgba(241, 196, 15, 0.4));
+        }
+        .bow-loop {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background: linear-gradient(135deg, #ffd700, #f1c40f);
+            box-shadow: 
+                0 3px 8px rgba(0,0,0,0.3),
+                inset 0 2px 5px rgba(255,255,255,0.4);
+            border: 1px solid rgba(255,215,0,0.5);
+        }
+        .bow-loop.left {
+            left: -8px;
+            border-radius: 50% 50% 0 50%;
+            transform: rotate(-45deg);
+        }
+        .bow-loop.right {
+            right: -8px;
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(45deg);
+        }
+        .bow-center {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: radial-gradient(circle at 30% 30%, #ffd700, #f39c12);
+            border-radius: 50%;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 
+                0 3px 6px rgba(0,0,0,0.3),
+                inset 0 2px 4px rgba(255,255,255,0.5);
+            border: 2px solid rgba(255,215,0,0.6);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal.active {
+            display: flex;
+        }
+        .modal-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+        .modal-image {
+            max-width: 100%;
+            max-height: 70vh;
+            display: block;
+            margin: 0 auto;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 30px;
+            color: #333;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+            line-height: 1;
+        }
+        .modal-close:hover {
+            color: #e74c3c;
+        }
+        .upload-text {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="tree-container">
+        <div class="star">★</div>
+        <div class="tree">
+            <div class="row"></div>
+            <div class="row"></div>
+            <div class="row"></div>
+            <div class="row"></div>
+            <div class="row"></div>
+        </div>
+        <div class="trunk"></div>
+    </div>
+    <div class="gift-box" id="giftBox">
+        <div class="pointer-arrow">👇</div>
+        <div class="gift-body">
+            <div class="gift-ribbon-vertical"></div>
+            <div class="gift-ribbon-horizontal"></div>
+            <div class="gift-bow">
+                <div class="bow-loop left"></div>
+                <div class="bow-loop right"></div>
+                <div class="bow-center"></div>
+            </div>
+        </div>
+        <div class="click-hint"></div>
+</div>
+    
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">&times;</button>
+            <img src="image/giang-sinh.png" alt="Gift Image" class="modal-image">
+        </div>
+    </div>
+    
+    <div class="ground"></div>
+    <script>
+        // Create snowflakes
+        function createSnowflakes() {
+            const snowContainer = document.createElement('div');
+            snowContainer.className = 'snow';
+            document.body.appendChild(snowContainer);
+
+            const snowflakeCount = 100;
+            
+            for (let i = 0; i < snowflakeCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                
+                const size = Math.random() * 5 + 2;
+                const posX = Math.random() * window.innerWidth;
+                const duration = Math.random() * 10 + 5;
+                const delay = Math.random() * 5;
+                const opacity = Math.random() * 0.7 + 0.3;
+                
+                snowflake.style.width = `${size}px`;
+                snowflake.style.height = `${size}px`;
+                snowflake.style.left = `${posX}px`;
+                snowflake.style.animationDuration = `${duration}s`;
+                snowflake.style.animationDelay = `${delay}s`;
+                snowflake.style.opacity = opacity;
+                
+                snowContainer.appendChild(snowflake);
+            }
+        }
+
+        // Add Christmas lights to the tree
+        function addLights() {
+            const rows = document.querySelectorAll('.row');
+            const colors = ['red', 'blue', 'yellow', 'green', 'purple', 'white'];
+            
+            rows.forEach((row, rowIndex) => {
+                const leftWidth = parseInt(getComputedStyle(row).borderLeftWidth);
+                const rightWidth = parseInt(getComputedStyle(row).borderRightWidth);
+                const height = parseInt(getComputedStyle(row).borderBottomWidth);
+                
+                // Number of lights per edge
+                const numLightsPerEdge = Math.floor(Math.sqrt(leftWidth * height) / 25) + 2;
+                
+                // Left edge (from top point to bottom left corner)
+                for (let i = 1; i <= numLightsPerEdge; i++) {
+                    const light = document.createElement('div');
+                    light.className = `light ${colors[Math.floor(Math.random() * colors.length)]}`;
+                    
+                    const t = i / (numLightsPerEdge + 1);
+                    const xPos = -leftWidth * t;
+                    const yPos = 0 + (height * t);
+                    
+                    light.style.left = `${xPos}px`;
+                    light.style.bottom = `${-yPos}px`;
+                    
+                    row.appendChild(light);
+                }
+                
+                // Right edge (from top point to bottom right corner)
+                for (let i = 1; i <= numLightsPerEdge; i++) {
+                    const light = document.createElement('div');
+                    light.className = `light ${colors[Math.floor(Math.random() * colors.length)]}`;
+                    
+                    const t = i / (numLightsPerEdge + 1);
+                    const xPos = rightWidth * t;
+                    const yPos = 0 + (height * t);
+                    
+                    light.style.left = `${xPos}px`;
+                    light.style.bottom = `${-yPos}px`;
+                    
+                    row.appendChild(light);
+                }
+                
+                // Bottom edge
+                const numLightsBottom = Math.floor((leftWidth + rightWidth) / 35) + 1;
+                for (let i = 1; i <= numLightsBottom; i++) {
+                    const light = document.createElement('div');
+                    light.className = `light ${colors[Math.floor(Math.random() * colors.length)]}`;
+                    
+                    const t = i / (numLightsBottom + 1);
+                    const xPos = -leftWidth + (t * (leftWidth + rightWidth));
+                    
+                    light.style.left = `${xPos}px`;
+                    light.style.bottom = `${-height}px`;
+                    
+                    row.appendChild(light);
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            createSnowflakes();
+            addLights();
+            
+            // Gift box modal functionality
+            const giftBox = document.getElementById('giftBox');
+            const modal = document.getElementById('modal');
+            const closeModal = document.getElementById('closeModal');
+            
+            // Open modal when gift box is clicked
+            giftBox.addEventListener('click', () => {
+                modal.classList.add('active');
+            });
+            
+            // Close modal
+            closeModal.addEventListener('click', () => {
+                modal.classList.remove('active');
+            });
+            
+            // Close modal when clicking outside
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
